@@ -9,12 +9,14 @@ Items to work on by package.
 		* Add tests for malicious and strange inputs
 		* (performance) Reduce trash generation
 		* (performance) Add chunking between stages to reduce total memory bandwidth
+		* (performance) Investigate other ways to improve performance
 	* ```Writer```
 		* Investigate why ```internal/sais``` is crashing on some inputs
 		* Investigate various BWT construction methods:
 			* ```bwtis```, ```sais```, ```qsufsort```, ```divsufsort```
 		* (performance) Remove trash generation
 		* (performance) Add chunking between stages to reduce total memory bandwidth
+		* (performance) Investigate other ways to improve performance
 		* Investigate if blocks can easily be byte aligned
 * ```brotli```
 	* ```Reader```
