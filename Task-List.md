@@ -11,7 +11,7 @@ Items to work on by package.
 		* (performance) Add chunking between stages to reduce total memory bandwidth
 		* (performance) Investigate other ways to improve performance
 	* ```Writer```
-		* Fix inability to compress empty string
+		* Handle compression of empty string
 		* Investigate why ```internal/sais``` is crashing on some inputs
 		* Investigate various BWT construction methods:
 			* ```bwtis```, ```sais```, ```qsufsort```, ```divsufsort```
