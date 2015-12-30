@@ -33,8 +33,6 @@ Items to work on by package.
 		* Implement me!
 * ```xz```
 	* Implement me!
-* ```internal/prefix```
-	* Export ```Reader.PullBits``` and ```Writer.PushBits```
 * ```internal/dict```
 	* Implement a generic LZ77 dictionary for use in ```brotli``` and ```flate```
 * ```internal/cgo```
