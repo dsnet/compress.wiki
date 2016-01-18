@@ -37,7 +37,7 @@ Items to work on by package.
 	* Implement a generic LZ77 dictionary for use in ```brotli``` and ```flate```
 * ```internal/cgo```
 	* Move C wrappers here
-	* Make C wrappers correct
+	* Make C wrappers correct (they violate Go1.6 pointer passing rules)
 * ```internal/tool/bench```
 	* Investigate why Brotli tests fail
 * ```internal/tool/fuzzer```
