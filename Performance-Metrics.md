@@ -1,19 +1,19 @@
 # Table of Contents #
 
-* [Setup](#Setup)
-* [Metrics](#Metrics)
-  * [Brotli](#Brotli)
-    * [Encoding rate](#Brotli-Encoding-Rate)
-    * [Decoding rate](#Brotli-Decoding-Rate)
-    * [Compression ratio](#Brotli-Compression-Ratio)
-  * [BZip2](#BZip2)
-    * [Encoding rate](#BZip2-Encoding-Rate)
-    * [Decoding rate](#BZip2-Decoding-Rate)
-    * [Compression ratio](#BZip2-Compression-Ratio)
-  * [Deflate](#Deflate)
-    * [Encoding rate](#Deflate-Encoding-Rate)
-    * [Decoding rate](#Deflate-Decoding-Rate)
-    * [Compression ratio](#Deflate-Compression-Ratio)
+* [Setup](#setup)
+* [Metrics](#metrics)
+  * [Brotli](#brotli)
+    * [Encoding rate](#brotli-encoding-rate)
+    * [Decoding rate](#brotli-decoding-rate)
+    * [Compression ratio](#brotli-compression-ratio)
+  * [BZip2](#bzip2)
+    * [Encoding rate](#bzip2-encoding-rate)
+    * [Decoding rate](#bzip2-decoding-rate)
+    * [Compression ratio](#bzip2-compression-ratio)
+  * [Deflate](#deflate)
+    * [Encoding rate](#deflate-encoding-rate)
+    * [Decoding rate](#deflate-decoding-rate)
+    * [Compression ratio](#deflate-compression-ratio)
 
 
 # Setup #
