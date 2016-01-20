@@ -56,17 +56,358 @@ The different implementations tested are:
 ## Brotli ##
 
 ### Brotli encoding rate ###
+*NOTE: Compressor not yet implemented.*
+
 ### Brotli decoding rate ###
+```
+benchmark              ds MB/s  delta      cgo MB/s  delta
+binary.bin:1:1e4        111.40  1.00x        296.79  2.66x
+binary.bin:1:1e5        143.03  1.00x        437.98  3.06x
+binary.bin:1:1e6        158.48  1.00x        423.81  2.67x
+binary.bin:6:1e4        108.69  1.00x        284.37  2.62x
+binary.bin:6:1e5        128.17  1.00x        422.57  3.30x
+binary.bin:6:1e6        148.66  1.00x        424.51  2.86x
+binary.bin:9:1e4        109.72  1.00x        282.32  2.57x
+binary.bin:9:1e5        129.29  1.00x        443.02  3.43x
+binary.bin:9:1e6        152.74  1.00x        443.56  2.90x
+digits.txt:1:1e4         62.31  1.00x        178.95  2.87x
+digits.txt:1:1e5         62.22  1.00x        211.51  3.40x
+digits.txt:1:1e6         68.60  1.00x        212.42  3.10x
+digits.txt:6:1e4         50.80  1.00x        141.70  2.79x
+digits.txt:6:1e5         62.10  1.00x        208.11  3.35x
+digits.txt:6:1e6         71.82  1.00x        220.08  3.06x
+digits.txt:9:1e4         51.77  1.00x        138.97  2.68x
+digits.txt:9:1e5         60.89  1.00x        201.98  3.32x
+digits.txt:9:1e6         71.76  1.00x        216.33  3.01x
+huffman.txt:1:1e4        56.03  1.00x        165.95  2.96x
+huffman.txt:1:1e5        57.42  1.00x        235.30  4.10x
+huffman.txt:1:1e6        61.85  1.00x        239.27  3.87x
+huffman.txt:6:1e4        57.19  1.00x        102.14  1.79x
+huffman.txt:6:1e5        59.50  1.00x        119.87  2.01x
+huffman.txt:6:1e6        64.69  1.00x        121.82  1.88x
+huffman.txt:9:1e4        54.04  1.00x        101.24  1.87x
+huffman.txt:9:1e5        59.32  1.00x        121.58  2.05x
+huffman.txt:9:1e6        63.73  1.00x        122.38  1.92x
+random.bin:1:1e4        566.44  1.00x        257.35  0.45x
+random.bin:1:1e5        476.54  1.00x       1970.39  4.13x
+random.bin:1:1e6       1326.05  1.00x       2507.01  1.89x
+random.bin:6:1e4        567.72  1.00x        293.56  0.52x
+random.bin:6:1e5        468.97  1.00x       2117.60  4.52x
+random.bin:6:1e6       1305.57  1.00x       2680.91  2.05x
+random.bin:9:1e4        576.35  1.00x        286.10  0.50x
+random.bin:9:1e5        470.45  1.00x       2059.89  4.38x
+random.bin:9:1e6       1269.71  1.00x       3064.87  2.41x
+repeats.bin:1:1e4       152.13  1.00x        311.03  2.04x
+repeats.bin:1:1e5       171.07  1.00x        595.84  3.48x
+repeats.bin:1:1e6       207.56  1.00x        649.99  3.13x
+repeats.bin:6:1e4       210.10  1.00x        346.61  1.65x
+repeats.bin:6:1e5       191.50  1.00x        746.61  3.90x
+repeats.bin:6:1e6       247.80  1.00x        870.17  3.51x
+repeats.bin:9:1e4       215.59  1.00x        366.53  1.70x
+repeats.bin:9:1e5       198.27  1.00x        758.24  3.82x
+repeats.bin:9:1e6       257.93  1.00x        822.85  3.19x
+twain.txt:1:1e4          58.67  1.00x        174.36  2.97x
+twain.txt:1:1e5          70.91  1.00x        237.74  3.35x
+twain.txt:1:1e6          83.21  1.00x        256.36  3.08x
+twain.txt:6:1e4          50.89  1.00x        159.71  3.14x
+twain.txt:6:1e5          72.78  1.00x        250.40  3.44x
+twain.txt:6:1e6          91.88  1.00x        286.56  3.12x
+twain.txt:9:1e4          51.28  1.00x        155.69  3.04x
+twain.txt:9:1e5          72.74  1.00x        252.16  3.47x
+twain.txt:9:1e6          94.42  1.00x        311.32  3.30x
+zeros.bin:1:1e4         545.52  1.00x        312.87  0.57x
+zeros.bin:1:1e5         474.16  1.00x        542.76  1.14x
+zeros.bin:1:1e6         988.67  1.00x        605.88  0.61x
+zeros.bin:6:1e4         535.79  1.00x        305.84  0.57x
+zeros.bin:6:1e5         469.21  1.00x        544.30  1.16x
+zeros.bin:6:1e6        1009.43  1.00x        604.60  0.60x
+zeros.bin:9:1e4         537.68  1.00x        301.10  0.56x
+zeros.bin:9:1e5         474.22  1.00x        543.76  1.15x
+zeros.bin:9:1e6         998.77  1.00x        608.98  0.61x
+```
+
 ### Brotli compression ratio ###
+*NOTE: Compressor not yet implemented.*
+
 
 ## BZip2 ##
 
 ### BZip2 encoding rate ###
+```
+benchmark              ds MB/s  delta      cgo MB/s  delta
+binary.bin:1:1e4          7.01  1.00x          8.51  1.21x
+binary.bin:1:1e5          8.53  1.00x         11.84  1.39x
+binary.bin:1:1e6          9.02  1.00x         12.63  1.40x
+binary.bin:6:1e4          6.17  1.00x          8.48  1.37x
+binary.bin:6:1e5          8.62  1.00x         11.80  1.37x
+binary.bin:6:1e6          9.36  1.00x         13.59  1.45x
+binary.bin:9:1e4          5.82  1.00x          8.41  1.44x
+binary.bin:9:1e5          8.39  1.00x         11.80  1.41x
+binary.bin:9:1e6          8.88  1.00x         13.59  1.53x
+digits.txt:1:1e4          5.51  1.00x          7.60  1.38x
+digits.txt:1:1e5          5.70  1.00x         12.69  2.23x
+digits.txt:1:1e6          5.98  1.00x         13.09  2.19x
+digits.txt:6:1e4          4.89  1.00x          7.67  1.57x
+digits.txt:6:1e5          5.75  1.00x         12.71  2.21x
+digits.txt:6:1e6          5.74  1.00x         12.64  2.20x
+digits.txt:9:1e4          4.68  1.00x          7.63  1.63x
+digits.txt:9:1e5          5.75  1.00x         12.73  2.21x
+digits.txt:9:1e6          5.28  1.00x         12.30  2.33x
+huffman.txt:1:1e4         4.10  1.00x          5.87  1.43x
+huffman.txt:1:1e5         4.65  1.00x         12.05  2.59x
+huffman.txt:1:1e6         4.86  1.00x         12.08  2.49x
+huffman.txt:6:1e4         3.73  1.00x          5.80  1.56x
+huffman.txt:6:1e5         4.65  1.00x         11.73  2.52x
+huffman.txt:6:1e6         4.63  1.00x         11.55  2.50x
+huffman.txt:9:1e4         3.57  1.00x          5.80  1.63x
+huffman.txt:9:1e5         4.71  1.00x         11.73  2.49x
+huffman.txt:9:1e6         4.23  1.00x         10.94  2.59x
+random.bin:1:1e4          2.88  1.00x          4.02  1.40x
+random.bin:1:1e5          3.34  1.00x          7.30  2.19x
+random.bin:1:1e6          3.45  1.00x          7.28  2.11x
+random.bin:6:1e4          2.68  1.00x          3.92  1.46x
+random.bin:6:1e5          3.35  1.00x          7.16  2.13x
+random.bin:6:1e6          3.36  1.00x          7.48  2.22x
+random.bin:9:1e4          2.60  1.00x          3.91  1.51x
+random.bin:9:1e5          3.32  1.00x          7.17  2.16x
+random.bin:9:1e6          3.15  1.00x          7.20  2.28x
+repeats.bin:1:1e4         5.47  1.00x          6.07  1.11x
+repeats.bin:1:1e5         6.61  1.00x          9.56  1.45x
+repeats.bin:1:1e6         6.59  1.00x         10.05  1.52x
+repeats.bin:6:1e4         4.84  1.00x          6.05  1.25x
+repeats.bin:6:1e5         6.56  1.00x          9.48  1.44x
+repeats.bin:6:1e6         6.84  1.00x         10.47  1.53x
+repeats.bin:9:1e4         4.63  1.00x          6.00  1.29x
+repeats.bin:9:1e5         6.55  1.00x          9.59  1.46x
+repeats.bin:9:1e6         6.32  1.00x         10.22  1.62x
+twain.txt:1:1e4           5.41  1.00x          7.96  1.47x
+twain.txt:1:1e5           6.19  1.00x         12.55  2.03x
+twain.txt:1:1e6           6.47  1.00x         12.95  2.00x
+twain.txt:6:1e4           4.83  1.00x          7.95  1.65x
+twain.txt:6:1e5           6.19  1.00x         12.95  2.09x
+twain.txt:6:1e6           6.35  1.00x         12.60  1.98x
+twain.txt:9:1e4           4.66  1.00x          8.00  1.72x
+twain.txt:9:1e5           6.19  1.00x         12.61  2.04x
+twain.txt:9:1e6           6.03  1.00x         12.22  2.03x
+zeros.bin:1:1e4          76.58  1.00x        134.31  1.75x
+zeros.bin:1:1e5         148.36  1.00x        160.85  1.08x
+zeros.bin:1:1e6         168.67  1.00x        117.82  0.70x
+zeros.bin:6:1e4          25.15  1.00x        132.24  5.26x
+zeros.bin:6:1e5         118.89  1.00x        159.17  1.34x
+zeros.bin:6:1e6         160.43  1.00x        115.89  0.72x
+zeros.bin:9:1e4          20.67  1.00x        130.30  6.30x
+zeros.bin:9:1e5         103.94  1.00x        158.28  1.52x
+zeros.bin:9:1e6         153.04  1.00x        116.36  0.76x
+```
+
 ### BZip2 decoding rate ###
+```
+benchmark              std MB/s  delta      ds MB/s   delta      cgo MB/s   delta
+binary.bin:1:1e4          14.80  1.00x        32.93   2.23x         48.23   3.26x
+binary.bin:1:1e5          25.44  1.00x        37.98   1.49x         57.20   2.25x
+binary.bin:1:1e6          25.80  1.00x        38.65   1.50x         56.42   2.19x
+binary.bin:6:1e4           7.07  1.00x        32.58   4.61x         48.70   6.88x
+binary.bin:6:1e5          20.73  1.00x        37.92   1.83x         56.79   2.74x
+binary.bin:6:1e6          27.05  1.00x        36.88   1.36x         52.86   1.95x
+binary.bin:9:1e4           6.51  1.00x        32.37   4.97x         49.25   7.57x
+binary.bin:9:1e5          20.09  1.00x        37.98   1.89x         56.96   2.84x
+binary.bin:9:1e6          26.34  1.00x        35.27   1.34x         50.32   1.91x
+digits.txt:1:1e4          11.84  1.00x        22.13   1.87x         28.65   2.42x
+digits.txt:1:1e5          14.15  1.00x        20.90   1.48x         25.61   1.81x
+digits.txt:1:1e6          14.67  1.00x        20.68   1.41x         27.56   1.88x
+digits.txt:6:1e4           6.31  1.00x        22.07   3.50x         29.06   4.60x
+digits.txt:6:1e5          12.02  1.00x        20.91   1.74x         26.72   2.22x
+digits.txt:6:1e6          13.72  1.00x        20.03   1.46x         24.74   1.80x
+digits.txt:9:1e4           5.63  1.00x        21.98   3.91x         29.30   5.21x
+digits.txt:9:1e5          12.00  1.00x        20.67   1.72x         26.85   2.24x
+digits.txt:9:1e6          13.50  1.00x        19.90   1.47x         23.52   1.74x
+huffman.txt:1:1e4          6.88  1.00x        18.91   2.75x         20.84   3.03x
+huffman.txt:1:1e5          9.39  1.00x        19.30   2.05x         20.90   2.23x
+huffman.txt:1:1e6          9.50  1.00x        19.33   2.04x         21.33   2.25x
+huffman.txt:6:1e4          4.50  1.00x        19.23   4.27x         21.06   4.68x
+huffman.txt:6:1e5          8.48  1.00x        19.53   2.30x         20.90   2.46x
+huffman.txt:6:1e6          9.42  1.00x        19.53   2.07x         19.58   2.08x
+huffman.txt:9:1e4          4.25  1.00x        19.18   4.51x         20.90   4.91x
+huffman.txt:9:1e5          8.31  1.00x        19.34   2.33x         20.92   2.52x
+huffman.txt:9:1e6          9.31  1.00x        19.17   2.06x         18.26   1.96x
+random.bin:1:1e4           5.42  1.00x        17.21   3.18x         17.76   3.28x
+random.bin:1:1e5           7.59  1.00x        18.71   2.47x         18.69   2.46x
+random.bin:1:1e6           7.68  1.00x        18.47   2.40x         19.21   2.50x
+random.bin:6:1e4           3.86  1.00x        17.25   4.47x         17.83   4.62x
+random.bin:6:1e5           7.02  1.00x        18.65   2.66x         19.23   2.74x
+random.bin:6:1e6           7.73  1.00x        18.92   2.45x         17.11   2.21x
+random.bin:9:1e4           3.62  1.00x        17.29   4.78x         17.85   4.93x
+random.bin:9:1e5           6.88  1.00x        18.75   2.73x         18.73   2.72x
+random.bin:9:1e6           7.69  1.00x        18.43   2.40x         16.08   2.09x
+repeats.bin:1:1e4         12.66  1.00x        33.84   2.67x         50.79   4.01x
+repeats.bin:1:1e5         20.80  1.00x        36.16   1.74x         43.11   2.07x
+repeats.bin:1:1e6         20.28  1.00x        33.50   1.65x         42.21   2.08x
+repeats.bin:6:1e4          6.56  1.00x        33.47   5.10x         52.35   7.98x
+repeats.bin:6:1e5         17.07  1.00x        35.92   2.10x         43.25   2.53x
+repeats.bin:6:1e6         21.75  1.00x        33.87   1.56x         39.77   1.83x
+repeats.bin:9:1e4          5.92  1.00x        33.20   5.61x         52.25   8.82x
+repeats.bin:9:1e5         16.79  1.00x        35.47   2.11x         43.27   2.58x
+repeats.bin:9:1e6         21.35  1.00x        32.54   1.52x         37.33   1.75x
+twain.txt:1:1e4           10.31  1.00x        22.79   2.21x         27.91   2.71x
+twain.txt:1:1e5           16.46  1.00x        24.88   1.51x         30.46   1.85x
+twain.txt:1:1e6           16.86  1.00x        24.54   1.46x         31.92   1.89x
+twain.txt:6:1e4            6.05  1.00x        22.59   3.74x         28.42   4.70x
+twain.txt:6:1e5           13.79  1.00x        24.53   1.78x         30.88   2.24x
+twain.txt:6:1e6           17.31  1.00x        24.28   1.40x         30.30   1.75x
+twain.txt:9:1e4            5.49  1.00x        22.79   4.15x         28.74   5.24x
+twain.txt:9:1e5           13.44  1.00x        24.28   1.81x         30.85   2.30x
+twain.txt:9:1e6           17.14  1.00x        23.73   1.38x         29.11   1.70x
+zeros.bin:1:1e4           42.66  1.00x       259.28   6.08x        212.10   4.97x
+zeros.bin:1:1e5          131.72  1.00x       397.32   3.02x        370.57   2.81x
+zeros.bin:1:1e6          171.82  1.00x       435.81   2.54x        398.79   2.32x
+zeros.bin:6:1e4           11.37  1.00x       259.17  22.80x        225.35  19.82x
+zeros.bin:6:1e5           67.78  1.00x       396.97   5.86x        375.39   5.54x
+zeros.bin:6:1e6          146.71  1.00x       430.86   2.94x        399.08   2.72x
+zeros.bin:9:1e4            9.77  1.00x       257.69  26.39x        217.20  22.24x
+zeros.bin:9:1e5           61.77  1.00x       395.80   6.41x        370.82   6.00x
+zeros.bin:9:1e6          141.85  1.00x       433.73   3.06x        395.63   2.79x
+```
+
 ### BZip2 compression ratio ###
+```
+benchmark               ds ratio  delta      cgo ratio  delta
+binary.bin:1:1e4           4.16x  1.00x          4.71x  1.13x
+binary.bin:1:1e5           5.72x  1.00x          6.37x  1.11x
+binary.bin:1:1e6           5.29x  1.00x          5.82x  1.10x
+binary.bin:6:1e4           4.16x  1.00x          4.71x  1.13x
+binary.bin:6:1e5           5.78x  1.00x          6.43x  1.11x
+binary.bin:6:1e6           5.54x  1.00x          5.98x  1.08x
+binary.bin:9:1e4           4.16x  1.00x          4.71x  1.13x
+binary.bin:9:1e5           5.78x  1.00x          6.43x  1.11x
+binary.bin:9:1e6           5.42x  1.00x          5.85x  1.08x
+digits.txt:1:1e4           2.20x  1.00x          2.28x  1.04x
+digits.txt:1:1e5           2.23x  1.00x          2.32x  1.04x
+digits.txt:1:1e6           2.22x  1.00x          2.31x  1.04x
+digits.txt:6:1e4           2.20x  1.00x          2.28x  1.04x
+digits.txt:6:1e5           2.23x  1.00x          2.32x  1.04x
+digits.txt:6:1e6           2.12x  1.00x          2.23x  1.05x
+digits.txt:9:1e4           2.20x  1.00x          2.28x  1.04x
+digits.txt:9:1e5           2.23x  1.00x          2.32x  1.04x
+digits.txt:9:1e6           2.05x  1.00x          2.16x  1.05x
+huffman.txt:1:1e4          1.15x  1.00x          1.23x  1.06x
+huffman.txt:1:1e5          1.24x  1.00x          1.29x  1.04x
+huffman.txt:1:1e6          1.23x  1.00x          1.29x  1.04x
+huffman.txt:6:1e4          1.15x  1.00x          1.23x  1.06x
+huffman.txt:6:1e5          1.24x  1.00x          1.29x  1.04x
+huffman.txt:6:1e6          1.24x  1.00x          1.30x  1.04x
+huffman.txt:9:1e4          1.15x  1.00x          1.23x  1.06x
+huffman.txt:9:1e5          1.24x  1.00x          1.29x  1.04x
+huffman.txt:9:1e6          1.24x  1.00x          1.29x  1.04x
+random.bin:1:1e4           0.95x  1.00x          0.95x  1.01x
+random.bin:1:1e5           0.98x  1.00x          0.99x  1.01x
+random.bin:1:1e6           0.98x  1.00x          0.99x  1.01x
+random.bin:6:1e4           0.95x  1.00x          0.95x  1.01x
+random.bin:6:1e5           0.98x  1.00x          0.99x  1.01x
+random.bin:6:1e6           0.98x  1.00x          0.99x  1.01x
+random.bin:9:1e4           0.95x  1.00x          0.95x  1.01x
+random.bin:9:1e5           0.98x  1.00x          0.99x  1.01x
+random.bin:9:1e6           0.98x  1.00x          0.99x  1.01x
+repeats.bin:1:1e4          2.88x  1.00x          4.71x  1.63x
+repeats.bin:1:1e5          3.93x  1.00x          4.02x  1.02x
+repeats.bin:1:1e6          3.59x  1.00x          3.67x  1.02x
+repeats.bin:6:1e4          2.88x  1.00x          4.71x  1.63x
+repeats.bin:6:1e5          3.93x  1.00x          4.02x  1.02x
+repeats.bin:6:1e6          3.88x  1.00x          3.97x  1.02x
+repeats.bin:9:1e4          2.88x  1.00x          4.71x  1.63x
+repeats.bin:9:1e5          3.93x  1.00x          4.02x  1.02x
+repeats.bin:9:1e6          3.85x  1.00x          3.95x  1.03x
+twain.txt:1:1e4            2.07x  1.00x          2.25x  1.09x
+twain.txt:1:1e5            2.68x  1.00x          2.90x  1.08x
+twain.txt:1:1e6            2.68x  1.00x          2.89x  1.08x
+twain.txt:6:1e4            2.07x  1.00x          2.25x  1.09x
+twain.txt:6:1e5            2.68x  1.00x          2.90x  1.08x
+twain.txt:6:1e6            2.87x  1.00x          3.12x  1.09x
+twain.txt:9:1e4            2.07x  1.00x          2.25x  1.09x
+twain.txt:9:1e5            2.68x  1.00x          2.90x  1.08x
+twain.txt:9:1e6            2.87x  1.00x          3.12x  1.09x
+zeros.bin:1:1e4          217.39x  1.00x        217.39x  1.00x
+zeros.bin:1:1e5         2173.91x  1.00x       2127.66x  0.98x
+zeros.bin:1:1e6        12195.12x  1.00x      12987.01x  1.06x
+zeros.bin:6:1e4          217.39x  1.00x        217.39x  1.00x
+zeros.bin:6:1e5         2173.91x  1.00x       2127.66x  0.98x
+zeros.bin:6:1e6        12195.12x  1.00x      12987.01x  1.06x
+zeros.bin:9:1e4          217.39x  1.00x        217.39x  1.00x
+zeros.bin:9:1e5         2173.91x  1.00x       2127.66x  0.98x
+zeros.bin:9:1e6        12195.12x  1.00x      12987.01x  1.06x
+```
 
 ## Deflate ##
 
 ### Deflate encoding rate ###
+*NOTE: Compressor not yet implemented.*
+
 ### Deflate decoding rate ###
+```
+benchmark              std MB/s  delta      ds MB/s  delta      cgo MB/s  delta
+binary.bin:1:1e4          95.29  1.00x       145.92  1.53x        298.36  3.13x
+binary.bin:1:1e5         136.05  1.00x       201.41  1.48x        366.52  2.69x
+binary.bin:1:1e6         132.11  1.00x       201.47  1.53x        350.01  2.65x
+binary.bin:6:1e4          99.12  1.00x       134.97  1.36x        332.11  3.35x
+binary.bin:6:1e5         158.67  1.00x       236.08  1.49x        409.01  2.58x
+binary.bin:6:1e6         157.87  1.00x       250.34  1.59x        396.23  2.51x
+binary.bin:9:1e4          99.44  1.00x       139.56  1.40x        333.51  3.35x
+binary.bin:9:1e5         158.80  1.00x       235.92  1.49x        408.76  2.57x
+binary.bin:9:1e6         164.15  1.00x       256.46  1.56x        406.70  2.48x
+digits.txt:1:1e4          50.77  1.00x        77.99  1.54x        178.84  3.52x
+digits.txt:1:1e5          59.02  1.00x        93.65  1.59x        193.12  3.27x
+digits.txt:1:1e6          59.83  1.00x        96.87  1.62x        187.42  3.13x
+digits.txt:6:1e4          51.57  1.00x        77.41  1.50x        178.82  3.47x
+digits.txt:6:1e5          64.07  1.00x        94.36  1.47x        207.63  3.24x
+digits.txt:6:1e6          65.93  1.00x        96.80  1.47x        210.56  3.19x
+digits.txt:9:1e4          51.71  1.00x        77.50  1.50x        178.04  3.44x
+digits.txt:9:1e5          64.09  1.00x        94.98  1.48x        205.84  3.21x
+digits.txt:9:1e6          65.85  1.00x        97.30  1.48x        209.42  3.18x
+huffman.txt:1:1e4         46.59  1.00x        67.25  1.44x        187.82  4.03x
+huffman.txt:1:1e5         52.45  1.00x        92.34  1.76x        214.44  4.09x
+huffman.txt:1:1e6         53.04  1.00x        94.64  1.78x        216.71  4.09x
+huffman.txt:6:1e4         46.91  1.00x        77.56  1.65x        187.47  4.00x
+huffman.txt:6:1e5         52.24  1.00x        91.95  1.76x        215.55  4.13x
+huffman.txt:6:1e6         52.92  1.00x        94.75  1.79x        216.95  4.10x
+huffman.txt:9:1e4         46.83  1.00x        79.42  1.70x        188.18  4.02x
+huffman.txt:9:1e5         52.32  1.00x        92.72  1.77x        214.34  4.10x
+huffman.txt:9:1e6         53.04  1.00x        94.05  1.77x        217.70  4.10x
+random.bin:1:1e4         396.02  1.00x       561.82  1.42x        822.02  2.08x
+random.bin:1:1e5        2742.71  1.00x      2143.89  0.78x       1710.73  0.62x
+random.bin:1:1e6        6924.23  1.00x      4582.11  0.66x       1937.93  0.28x
+random.bin:6:1e4         349.71  1.00x       521.45  1.49x        722.77  2.07x
+random.bin:6:1e5        2432.41  1.00x      1868.12  0.77x       1715.64  0.71x
+random.bin:6:1e6        6911.64  1.00x      4610.81  0.67x       1934.88  0.28x
+random.bin:9:1e4         340.64  1.00x       527.05  1.55x        828.93  2.43x
+random.bin:9:1e5        2790.42  1.00x      2121.39  0.76x       1734.07  0.62x
+random.bin:9:1e6        7342.10  1.00x      4779.81  0.65x       1996.37  0.27x
+repeats.bin:1:1e4        178.01  1.00x       319.34  1.79x        516.60  2.90x
+repeats.bin:1:1e5        189.67  1.00x       302.41  1.59x        538.27  2.84x
+repeats.bin:1:1e6        195.73  1.00x       329.01  1.68x        539.84  2.76x
+repeats.bin:6:1e4        197.77  1.00x       344.46  1.74x        545.94  2.76x
+repeats.bin:6:1e5        243.64  1.00x       382.62  1.57x        676.98  2.78x
+repeats.bin:6:1e6        253.97  1.00x       431.33  1.70x        682.41  2.69x
+repeats.bin:9:1e4        203.47  1.00x       354.45  1.74x        546.38  2.69x
+repeats.bin:9:1e5        244.87  1.00x       380.54  1.55x        680.43  2.78x
+repeats.bin:9:1e6        260.76  1.00x       438.39  1.68x        690.66  2.65x
+twain.txt:1:1e4           50.55  1.00x        74.92  1.48x        166.29  3.29x
+twain.txt:1:1e5           61.62  1.00x        95.96  1.56x        180.06  2.92x
+twain.txt:1:1e6           63.31  1.00x       100.32  1.58x        182.02  2.88x
+twain.txt:6:1e4           52.59  1.00x        78.20  1.49x        175.11  3.33x
+twain.txt:6:1e5           73.41  1.00x       111.81  1.52x        199.49  2.72x
+twain.txt:6:1e6           77.79  1.00x       118.62  1.52x        206.66  2.66x
+twain.txt:9:1e4           52.96  1.00x        77.89  1.47x        176.05  3.32x
+twain.txt:9:1e5           74.47  1.00x       110.63  1.49x        199.74  2.68x
+twain.txt:9:1e6           78.49  1.00x       119.74  1.53x        208.56  2.66x
+zeros.bin:1:1e4          340.50  1.00x       398.75  1.17x        659.63  1.94x
+zeros.bin:1:1e5         1992.76  1.00x      1828.82  0.92x       1398.16  0.70x
+zeros.bin:1:1e6         3565.54  1.00x      4220.21  1.18x       1604.06  0.45x
+zeros.bin:6:1e4          326.13  1.00x       378.03  1.16x        378.57  1.16x
+zeros.bin:6:1e5         1474.91  1.00x      1362.63  0.92x        575.05  0.39x
+zeros.bin:6:1e6         2144.07  1.00x      2203.67  1.03x        613.74  0.29x
+zeros.bin:9:1e4          311.16  1.00x       367.21  1.18x        373.37  1.20x
+zeros.bin:9:1e5         1427.63  1.00x      1324.99  0.93x        577.34  0.40x
+zeros.bin:9:1e6         2123.73  1.00x      2191.81  1.03x        616.45  0.29x
+```
+
 ### Deflate compression ratio ###
+*NOTE: Compressor not yet implemented.*
