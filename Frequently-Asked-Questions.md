@@ -1,3 +1,9 @@
+## Table of Contents ##
+* [How do these packages differ from those in the standard library?](#how-do-these-packages-differ-from-those-in-the-standard-library)
+* [How does the performance compare to other implementations?](#how-does-the-performance-compare-to-other-implementations)
+
+---
+
 #### How do these packages differ from those in the standard library? #####
 The performance improvements in packages like ```flate``` and ```bzip2``` are planned to be eventually merged into the standard library. However, it is planned to have these packages to provide other low-level functionality that the standard library should probably never provide control over. See the [Performance Metrics](https://github.com/dsnet/compress/wiki/Performance-Metrics) page to see whether the standard library has incorporated the improvements developed here.
 
