@@ -19,4 +19,4 @@ See [Performance Metrics](https://github.com/dsnet/compress/wiki/Performance-Met
 Lorem ipsum.
 
 #### When should I use one format over another? #####
-Lorem ipsum.
+see [Comparison of Formats](https://github.com/dsnet/compress/wiki/Comparison-of-Formats)
