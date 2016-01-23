@@ -25,7 +25,6 @@ Items to work on by package.
 		* Implement me!
 * ```flate```
 	* ```Reader```
-		* Add more tests for malicious and strange inputs
 		* Make use of ```internal/dict``` when available
 	* ```Writer```
 		* Implement me!
