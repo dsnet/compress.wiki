@@ -1,4 +1,12 @@
-Items to work on by package.
+### Current high-level objectives ###
+
+* Implement ```flate.Writer```
+* Implement ```brotli.Writer```
+
+The Brotli format shares many similarities with DEFLATE. At its core, it is built on the ideas of LZ77 and Huffman bit-encoding. Thus, implementing DEFLATE first will allow for a better understanding of how to implement Brotli well. Given that the Readers were able to share much code, it is likely that the Writers will also be able to share much code.
+
+
+### Items to work on by package ###
 
 * ```brotli```
 	* ```Reader```
