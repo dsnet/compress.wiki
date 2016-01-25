@@ -1,5 +1,11 @@
 Items to work on by package.
 
+* ```brotli```
+	* ```Reader```
+		* Make use of ```internal/prefix```
+		* Add more tests for malicious and strange inputs
+	* ```Writer```
+		* Implement me!
 * ```bzip2```
 	* ```Reader```
 		* Handle CRC32 checksums at the block and stream level
@@ -17,12 +23,6 @@ Items to work on by package.
 		* (performance) Add chunking between stages to reduce total memory bandwidth
 		* (performance) Investigate other ways to improve performance
 		* Investigate if blocks can easily be byte aligned
-* ```brotli```
-	* ```Reader```
-		* Make use of ```internal/prefix```
-		* Add more tests for malicious and strange inputs
-	* ```Writer```
-		* Implement me!
 * ```flate```
 	* ```Reader```
 		* Make use of ```internal/dict``` when available
