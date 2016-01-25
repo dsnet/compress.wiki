@@ -15,9 +15,3 @@ see [Comparison of Formats](https://github.com/dsnet/compress/wiki/Comparison-of
 
 #### How does the performance compare to other implementations? #####
 See [Performance Metrics](https://github.com/dsnet/compress/wiki/Performance-Metrics).
-
-#### When should I use the parallelized versions? #####
-Lorem ipum.
-
-#### Why invent a new format like XFLATE? #####
-Lorem ipsum.
