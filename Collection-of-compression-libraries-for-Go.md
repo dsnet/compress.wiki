@@ -1,5 +1,3 @@
-# Collection of compression libraries for Go #
-
 ## Introduction ##
 
 **NOTE: This library is in active development. As such, there are no guarantees about the stability of the API. The author reserves the right to arbitrarily break the API for any reason.** 
