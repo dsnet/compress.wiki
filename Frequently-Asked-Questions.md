@@ -2,6 +2,7 @@
 * [How do these packages differ from those in the standard library?](#how-do-these-packages-differ-from-those-in-the-standard-library)
 * [When should I use one format over another?](#when-should-i-use-one-format-over-another)
 * [How does the performance compare to other implementations?](#how-does-the-performance-compare-to-other-implementations)
+* [Why is my decompression rate much slower than those reported here?](#why-is-my-decompression-rate-much-slower-than-those-reported-here)
 
 ---
 
@@ -15,3 +16,10 @@ see [Comparison of Formats](https://github.com/dsnet/compress/wiki/Comparison-of
 
 #### How does the performance compare to other implementations? #####
 See [Performance Metrics](https://github.com/dsnet/compress/wiki/Performance-Metrics).
+
+#### Why is my decompression rate much slower than those reported here? ####
+All of the decompressors in this library guarantee that they will never read more bytes than necessary from the underlying [```io.Reader```](https://golang.org/pkg/io/#Reader) if that reader also satisfies the [```io.ByteReader```](https://golang.org/pkg/io/#ByteReader). This is an important property and is actually relied upon by framing formats like GZip (which wraps DEFLATE internally).
+
+However, this property is harmful to decompression performance since it requires a ```ReadByte``` method call to obtain every single input byte. In order to get around this issue, the bit reader used by all the decompressors will check if the input reader satisfies the [```compress.BufferedReader```](https://godoc.org/github.com/dsnet/compress#BufferedReader) interface. That interface is designed to allow the decompressor to peek forward in the input stream, and declare what bytes it had processed by discarding some number of bytes.
+
+Thus, if you are experiencing poor performance, it may be that the input reader you are providing satisfies the ```io.ByteReader``` interface, but not the ```compress.BufferedReader``` interface. The easiest way to work around this is to simply wrap your reader with a [```bufio.Reader```](https://golang.org/pkg/bufio/#Reader), which is guaranteed to satisfy the interface.
