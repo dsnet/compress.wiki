@@ -1,5 +1,7 @@
 ### Current high-level objectives ###
 
+By popular request, Brotli is currently the main focus. However, in order to satisfy that objective, a DEFLATE implementation will be done first.
+
 * Implement ```flate.Writer```
 * Implement ```brotli.Writer```
 
