@@ -47,8 +47,8 @@ The different implementations tested are:
 | Implementation | Description |
 | :------------- | :---------- |
 | std | The Go standard library implementation |
+| ds  | The implementation provided by this library |
 | cgo | The canonical C implementation (see versions above) |
-| ds | The implementation provided by this library |
 
 
 # Metrics #
