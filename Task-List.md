@@ -40,6 +40,8 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 		* Implement me!
 * ```xz```
 	* Implement me!
+* ```internal/prefix```
+	* Track [golang/go#14267](https://github.com/golang/go/issues/14267) for ability to do unaligned loads/stores
 * ```internal/dict```
 	* Implement a generic LZ77 dictionary for use in ```brotli``` and ```flate```
 * ```internal/cgo```
