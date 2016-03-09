@@ -17,6 +17,7 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 	* `Writer`
 		* Implement me!
 * `bzip2`
+	* Don't rely on `internal/prefix` for bit-ordering; wrap the readers/writers to swap bits beforehand
 	* `Reader`
 		* Handle CRC32 checksums at the block and stream level
 		* Handle multiple back-to-back files
@@ -41,7 +42,7 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 * `xz`
 	* Implement me!
 * `internal/prefix`
-	* Remove option to select bit-ordering; simplify `prefix` and move the complexity to bzip2 (only use of it)
+	* Remove option to select bit-ordering; simplify `prefix` and move the complexity to bzip2
 	* Track [golang/go#14267](https://github.com/golang/go/issues/14267) for ability to do unaligned loads/stores
 * `internal/dict`
 	* Implement a generic LZ77 dictionary for use in `brotli` and `flate`
