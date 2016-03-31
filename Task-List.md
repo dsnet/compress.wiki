@@ -14,6 +14,7 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 	* `Reader`
 		* Make use of `internal/prefix`
 		* Add more tests for malicious and strange inputs
+		* Eagerly return io.EOF at end of block when possible
 	* `Writer`
 		* Implement me!
 * `bzip2`
@@ -37,6 +38,7 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 * `flate`
 	* `Reader`
 		* Make use of `internal/dict` when available
+		* Eagerly return io.EOF at end of block when possible
 	* `Writer`
 		* Implement me!
 * `xz`
