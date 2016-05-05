@@ -46,6 +46,7 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 * `internal/prefix`
 	* Remove option to select bit-ordering; simplify `prefix` and move the complexity to bzip2
 	* Track [golang/go#14267](https://github.com/golang/go/issues/14267) for ability to do unaligned loads/stores
+	* Make sure prefix.Reader never Peeks more bytes than necessary. That is, the number of bytes peeked is `max(ceil(bitsNeeded/8), bufio.Reader.Buffered())`.
 * `internal/dict`
 	* Implement a generic LZ77 dictionary for use in `brotli` and `flate`
 * `internal/cgo`
