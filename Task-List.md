@@ -50,10 +50,6 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 * `internal/cgo`
 	* Move C wrappers here
 	* Make C wrappers correct (they violate Go1.6 pointer passing rules)
-* `internal/testutil`
-	* Allow string literals in BitGen format
-* `internal/tool/bench`
-	* Investigate why Brotli tests fail
 * `internal/tool/fuzzer`
 	* Test round-trip Go->Go functionality
 	* Test round-trip C->Go functionality
