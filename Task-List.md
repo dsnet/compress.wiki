@@ -18,7 +18,6 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 	* `Writer`
 		* Implement me!
 * `bzip2`
-	* Don't rely on `internal/prefix` for bit-ordering; wrap the readers/writers to swap bits beforehand
 	* `Reader`
 		* Handle CRC32 checksums at the block and stream level
 		* Handle multiple back-to-back files
@@ -42,9 +41,6 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 		* Implement me!
 * `xz`
 	* Implement me!
-* `internal/prefix`
-	* (Maybe?) Remove option to select bit-ordering; simplify `prefix` and move the complexity to bzip2
-	* Make sure prefix.Reader never Peeks more bytes than necessary. That is, the number of bytes peeked is `max(ceil(bitsNeeded/8), bufio.Reader.Buffered())`.
 * `internal/dict`
 	* Implement a generic LZ77 dictionary for use in `brotli` and `flate`
 * `internal/cgo`
