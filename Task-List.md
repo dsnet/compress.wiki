@@ -41,11 +41,13 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 		* Implement me!
 * `xz`
 	* Implement me!
-* `internal/dict`
-	* Implement a generic LZ77 dictionary for use in `brotli` and `flate`
-* `internal/cgo`
-	* Move C wrappers here
-	* Make C wrappers correct (they violate Go1.6 pointer passing rules)
+* `zstd`
+	* Implement me!
+* `internal`
+	* Rename `prefix` to `bits` and abstract the prefix encoding logic  as a sub-package `bits/prefix`
+	* Create package `dict` to implement a generic LZ77 dictionary for use in `brotli` and `flate`
+	* Create package `cgo` and move all cgo wrappers here.
+		* Make C wrappers correct (they violate Go1.6 pointer passing rules)
 * `internal/tool/fuzzer`
 	* Test round-trip Go->Go functionality
 	* Test round-trip C->Go functionality
