@@ -19,21 +19,17 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 		* Implement me!
 * `bzip2`
 	* `Reader`
-		* Handle CRC32 checksums at the block and stream level
-		* Handle multiple back-to-back files
 		* Add tests for malicious and strange inputs
 		* (performance) Reduce trash generation
 		* (performance) Add chunking between stages to reduce total memory bandwidth
 		* (performance) Investigate other ways to improve performance
 	* `Writer`
 		* Optimize assignment of prefix trees for better compression ratio
-		* Investigate why `internal/sais` is crashing on some inputs
 		* Investigate various BWT construction methods:
 			* `bwtis`, `sais`, `qsufsort`, `divsufsort`
 		* (performance) Remove trash generation
 		* (performance) Add chunking between stages to reduce total memory bandwidth
 		* (performance) Investigate other ways to improve performance
-		* Investigate if blocks can easily be byte aligned
 * `flate`
 	* `Reader`
 		* Make use of `internal/dict` when available
@@ -46,7 +42,3 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 * `internal`
 	* Rename `prefix` to `bits` and abstract the prefix encoding logic  as a sub-package `bits/prefix`
 	* Create package `dict` to implement a generic LZ77 dictionary for use in `brotli` and `flate`
-* `internal/tool/fuzzer`
-	* Test round-trip Go->Go functionality
-	* Test round-trip C->Go functionality
-	* Test round-trip Go->C functionality
