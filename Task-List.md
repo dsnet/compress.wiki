@@ -19,15 +19,12 @@ The Brotli format shares many similarities with DEFLATE. At its core, it is buil
 		* Implement me!
 * `bzip2`
 	* `Reader`
-		* Add tests for malicious and strange inputs
-		* (performance) Reduce trash generation
 		* (performance) Add chunking between stages to reduce total memory bandwidth
 		* (performance) Investigate other ways to improve performance
 	* `Writer`
 		* Optimize assignment of prefix trees for better compression ratio
 		* Investigate various BWT construction methods:
 			* `bwtis`, `sais`, `qsufsort`, `divsufsort`
-		* (performance) Remove trash generation
 		* (performance) Add chunking between stages to reduce total memory bandwidth
 		* (performance) Investigate other ways to improve performance
 * `flate`
