@@ -22,14 +22,14 @@
 Performance metrics are fundamentally application specific and users of this library are encouraged to run their own tests to see if this library is a good fit. According to the data in this page, we can make the following generalities (based on the default compression rate and on relatively large files).
 
 Relative to standard library in Go1.9:
-* BZip2 decompression is about 1.5x to 3.0x faster
-* DEFLATE decompression is about 1.5x to 1.8x faster
+* BZip2 decompression is about 1.3x to 1.6x faster
+* DEFLATE decompression is about 1.6x to 2.3x faster
 
 Relative to the canonical C implementations:
 * Brotli decompression is about 0.3x to 0.5x as fast
 * BZip2 compression is about 0.4x to 0.7x as fast
-* BZip2 decompression is about 0.8x to 1.0x as fast
-* DEFLATE decompression is about 0.5x to 0.6x as fast
+* BZip2 decompression is about 0.9x to 1.1x as fast
+* DEFLATE decompression is about 0.6x to 0.7x as fast
 
 As can be seen, we are still far from our goal of being within at least 80% of the C implementation in some cases. These will improve with further optimizations to this library and also with further improvements to the Go compiler itself.
 
